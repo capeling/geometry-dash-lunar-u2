@@ -4,7 +4,7 @@
 #include <Geode/modify/GameManager.hpp>
 
 class $modify(HookedGameManager, GameManager) {
-    gd::string sheetNameForIcon(int iconID, int iconType);
+    std::string sheetNameForIcon(int iconID, int iconType);
     cocos2d::CCTexture2D* loadIcon(int iconID, int iconType, int _idk);
 
     $override

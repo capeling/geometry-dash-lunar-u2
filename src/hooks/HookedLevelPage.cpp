@@ -72,14 +72,14 @@ void HookedLevelPage::onPlay(CCObject* sender) {
 CCArray* HookedLevelPage::getFirstDialogArray() {
     CCArray* array = CCArray::create();
 
-    array->addObject(DialogObject::create("???", "Huh? <d040>Who is this?", 55, 1, false, {255, 255, 255}));
-    array->addObject(DialogObject::create("???", ".<d030>.<d030>.", 55, 1, false, {255, 255, 255}));
-    array->addObject(DialogObject::create("???", "<cr>Nevermind</c>.", 55, 1, false, {255, 255, 255}));
-    array->addObject(DialogObject::create("???", "No matter <cl>who</c> you are, <d040>I'm <cr>not</c> interested.", 55, 1, false, {255, 255, 255}));
-    array->addObject(DialogObject::create("???", "If you want to have a real conversation with me, <d040>bring me something with <cy>gold</c>.", 55, 1, false, {255, 255, 255}));
-    array->addObject(DialogObject::create("???", "Ingots, <d030><cy>coins</c>, <d030>rings, <d030>I don't care.", 55, 1, false, {255, 255, 255}));
-    array->addObject(DialogObject::create("???", "It should be <cy>GOLD</c>, <d030>and there will be <cl>20</c> of it.", 55, 1, false, {255, 255, 255}));
-    array->addObject(DialogObject::create("???", "Now go away!", 55, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "Huh? <d040>Who is this?", 81, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", ".<d030>.<d030>.", 81, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "<cr>Nevermind</c>.", 81, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "No matter <cl>who</c> you are, <d040>I'm <cr>not</c> interested.", 81, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "If you want to have a real conversation with me, <d040>bring me something with <cy>gold</c>.", 81, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "Ingots, <d030><cy>coins</c>, <d030>rings, <d030>I don't care.", 81, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "It should be <cy>GOLD</c>, <d030>and there will be <cl>20</c> of it.", 81, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "Now go away!", 81, 1, false, {255, 255, 255}));
     
     return array;
 }
@@ -93,12 +93,12 @@ CCArray* HookedLevelPage::getNotEnoughDialogArray() {
     int coins = GSM->getStat("8");
 
     if(coins < 4) {
-        array->addObject(DialogObject::create("???", fmt::format("<cy><s100>{}</s></c>?!", coins).c_str(), 55, 1, false, {255, 255, 255}));
+        array->addObject(DialogObject::create("???", fmt::format("<cy><s100>{}</s></c>?!", coins).c_str(), 81, 1, false, {255, 255, 255}));
     } else {
-    array->addObject(DialogObject::create("???", fmt::format("1, <d040>2, <d040>3.<d020>.<d020>. <d040><cy><s100>{}</s></c>?!", coins).c_str(), 55, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", fmt::format("1, <d040>2, <d040>3.<d020>.<d020>. <d040><cy><s100>{}</s></c>?!", coins).c_str(), 81, 1, false, {255, 255, 255}));
     }
-    array->addObject(DialogObject::create("???", "<s100>Can you not read?!</s> <d080>I said <cl>20</c>!", 55, 1, false, {255, 255, 255}));
-    array->addObject(DialogObject::create("???", "Go away!", 55, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "<s100>Can you not read?!</s> <d080>I said <cl>20</c>!", 81, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "Go away!", 81, 1, false, {255, 255, 255}));
     
     return array;
 }

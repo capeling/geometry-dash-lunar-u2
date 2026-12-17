@@ -1,17 +1,17 @@
 {
-	"geode": "4.4.0",
+	"geode": "6.1.0",
 	"gd": {
-		"win": "2.2074",
-		"android": "2.2074",
-		"mac": "2.2074",
-		"ios": "2.2074"
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
 	},
-	"version": "v2.0.7",
+	"version": "v2.1.0",
 	"id": "capeling.geometry-dash-lunar",
 	"name": "Geometry Dash: Lunar",
 	"developers": [
 		"GenaMorphosis",
-		"Capeling"
+		"capeling"
 	],
 	"early-load": true,
 	"description": "",

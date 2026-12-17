@@ -2,7 +2,7 @@
 
 using namespace geode::prelude;
 
-gd::string HookedMusicDownloadManager::pathForSFXFolder(int sfxID) {
+std::string HookedMusicDownloadManager::pathForSFXFolder(int sfxID) {
     return ""_spr;
     std::string original = MusicDownloadManager::pathForSFXFolder(sfxID);
     log::debug("sfx: {}", original);
@@ -12,7 +12,7 @@ gd::string HookedMusicDownloadManager::pathForSFXFolder(int sfxID) {
     return original;
 }
 
-gd::string HookedMusicDownloadManager::pathForSongFolder(int songID) {
+std::string HookedMusicDownloadManager::pathForSongFolder(int songID) {
     return ""_spr;
     std::string original = MusicDownloadManager::pathForSongFolder(songID);
     log::debug("songs: {}", original);

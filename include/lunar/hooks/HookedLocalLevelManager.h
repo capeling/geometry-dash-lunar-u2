@@ -6,5 +6,5 @@
 class $modify(HookedLocalLevelManager, LocalLevelManager) {
 public:
     $override
-    gd::string getMainLevelString(int id);
+    std::string getMainLevelString(int id);
 };

@@ -5,8 +5,8 @@
 
 class $modify(HookedMusicDownloadManager, MusicDownloadManager) {
     $override
-    gd::string pathForSFXFolder(int sfxID);
+    std::string pathForSFXFolder(int sfxID);
 
     $override
-    gd::string pathForSongFolder(int songID);
+    std::string pathForSongFolder(int songID);
 };

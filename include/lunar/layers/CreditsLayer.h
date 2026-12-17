@@ -2,9 +2,9 @@
 
 #include <Geode/Geode.hpp>
 
-class CreditsLayer : public geode::Popup<> {
+class CreditsLayer : public geode::Popup {
 protected:
-    bool setup() override;
+    bool init();
     void setupCreditsTab();
     void setupLevelsTab();
     void setupDebugTab();
@@ -13,7 +13,7 @@ protected:
     void onNext(cocos2d::CCObject*);
     void onPrev(cocos2d::CCObject*);
 
-    virtual void keyDown(cocos2d::enumKeyCodes key);
+    virtual void keyDown(cocos2d::enumKeyCodes key, double timestamp);
 
     CCMenuItemSpriteExtra* m_forwardTabBtn = nullptr;
     CCMenuItemSpriteExtra* m_backTabBtn = nullptr;

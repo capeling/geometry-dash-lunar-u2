@@ -2,11 +2,11 @@
 
 using namespace geode::prelude;
 
-bool HookedLevelTools::verifyLevelIntegrity(gd::string verifyString, int levelID) {
+bool HookedLevelTools::verifyLevelIntegrity(std::string verifyString, int levelID) {
     return true;
 }
 
-gd::string HookedLevelTools::getAudioTitle(int audioID) {
+std::string HookedLevelTools::getAudioTitle(int audioID) {
     switch(audioID) {
         case 40: return "Active";
         case 41: return "ThunderZone";
@@ -22,7 +22,7 @@ gd::string HookedLevelTools::getAudioTitle(int audioID) {
     }
 }
 
-gd::string HookedLevelTools::getAudioFileName(int audioID) {
+std::string HookedLevelTools::getAudioFileName(int audioID) {
     if(audioID == 49) return "Ultrasonic.mp3"_spr;
     switch(audioID) {
         case 40: return "Active.mp3"_spr; //active
@@ -39,14 +39,14 @@ gd::string HookedLevelTools::getAudioFileName(int audioID) {
     }
 }
 
-gd::string HookedLevelTools::nameForArtist(int artistID) {
+std::string HookedLevelTools::nameForArtist(int artistID) {
     switch(artistID) {
         case 12: return "Xtrullor";
         default: return LevelTools::nameForArtist(artistID);
     }
 }
 
-gd::string HookedLevelTools::urlForAudio(int audioID) {
+std::string HookedLevelTools::urlForAudio(int audioID) {
     switch(audioID) {
         case 40: return "https://www.youtube.com/watch?v=_8cfes15DIk"; //active
         case 41: return "https://www.youtube.com/watch?v=oIu1o536GmI"; //thunderzone
@@ -63,21 +63,21 @@ gd::string HookedLevelTools::urlForAudio(int audioID) {
     }
 }
 
-gd::string HookedLevelTools::ngURLForArtist(int artistID) {
+std::string HookedLevelTools::ngURLForArtist(int artistID) {
     switch(artistID) {
         case 12: return "https://xtrullor.newgrounds.com/";
         default: return LevelTools::ngURLForArtist(artistID);
     }
 }
 
-gd::string HookedLevelTools::ytURLForArtist(int artistID) {
+std::string HookedLevelTools::ytURLForArtist(int artistID) {
     switch(artistID) {
         case 12: return "https://www.youtube.com/@xtrullor";
         default: return LevelTools::ytURLForArtist(artistID);
     }
 }
 
-gd::string HookedLevelTools::fbURLForArtist(int artistID) {
+std::string HookedLevelTools::fbURLForArtist(int artistID) {
     switch(artistID) {
         case 12: return "https://www.facebook.com/xtrullorofficial/";
         default: return LevelTools::fbURLForArtist(artistID);
@@ -175,7 +175,7 @@ GJGameLevel* HookedLevelTools::getLevel(int levelID, bool loaded) {
         level->m_levelString = LocalLevelManager::sharedState()->getMainLevelString(levelID);
     }
     level->m_levelID = levelID;
-    level->m_levelType = GJLevelType::Local;
+    level->m_levelType = GJLevelType::Main;
     return level;
 }
 

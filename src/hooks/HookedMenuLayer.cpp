@@ -17,10 +17,9 @@ bool HookedMenuLayer::init() {
         mainTitle->addChild(lunarTitle);
     }
 
-    auto moreGamesBtn = static_cast<CCMenuItemSpriteExtra*>(getChildByID("more-games-menu")->getChildByID("more-games-button"));
-    if(moreGamesBtn) {
-        moreGamesBtn->setNormalImage(CCSprite::createWithSpriteFrameName("GJL_creditsBtn_001.png"_spr));
-    }
+    m_newsButton->setDisplayFrame(CCSpriteFrameCache::get()->spriteFrameByName("GJL_creditsBtn_001.png"_spr));
+    m_newsButton->setScale(1.f);
+    m_newsButton->removeAllChildren();
 
     bool hasSeenSaveWarning = GameManager::get()->getUGV("50");
     if(!hasSeenSaveWarning) {
@@ -42,7 +41,7 @@ void HookedMenuLayer::onCreator(CCObject* sender) {
     #endif
 }
 
-void HookedMenuLayer::onMoreGames(CCObject*) {
+void HookedMenuLayer::onNews(CCObject*) {
     //auto alert = FLAlertLayer::create("Credits", "<cl>Mod Developer</c>: Capeling\n<cg>Levels (1-4)</c>: GenaMorphosis\n<cp>Icons</c>: FatzFries", "OK");
     //alert->show();
     CreditsLayer::create()->show();
@@ -53,19 +52,19 @@ void HookedMenuLayer::onMoreGames(CCObject*) {
 // }
 
 #ifdef DEBUG_BUILD
-void HookedMenuLayer::keyDown(enumKeyCodes keyCode) {
+void HookedMenuLayer::keyDown(enumKeyCodes keyCode, double timestamp) {
     if(keyCode == enumKeyCodes::KEY_T) {
         CCDirector::sharedDirector()->replaceScene(CCTransitionFade::create(0.5f, VaultLayer::scene()));
     }
-    MenuLayer::keyDown(keyCode);
+    MenuLayer::keyDown(keyCode, timestamp);
 }
 #endif
 
 CCArray* HookedMenuLayer::getDialogArray() {
     CCArray* array = CCArray::create();
 
-    array->addObject(DialogObject::create("???", "You can't go there.", 55, 1, false, {255, 255, 255}));
-    array->addObject(DialogObject::create("???", "Leave <cl>Lunar</c>, <d040>and I will let you through<d020>.<d020>.<d020>.", 55, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "You can't go there.", 81, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "Leave <cl>Lunar</c>, <d040>and I will let you through<d020>.<d020>.<d020>.", 81, 1, false, {255, 255, 255}));
     
     return array;
 }

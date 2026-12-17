@@ -1,24 +1,39 @@
 #include <Geode/modify/SongCell.hpp>
 #include <Geode/modify/EditorUI.hpp>
-#include <Geode/modify/GJBaseGameLayer.hpp>
 #include <Geode/modify/SongsLayer.hpp>
 #include <Geode/modify/CCSprite.hpp>
-#include <Geode/modify/FMODAudioEngine.hpp>
+#include <Geode/modify/DialogLayer.hpp>
 #include <layers/VaultLayer.h>
 #include <utils/patch.hpp>
 
 using namespace geode::prelude;
 
-class $modify(CCSprite) {
-	static CCSprite* create(const char *pszFileName) {
-		if(std::string_view(pszFileName) == std::string_view("dialogIcon_054.png")) {
-			return CCSprite::create("GJL_lunarDialogue_001.png"_spr);
-		}
-		if(std::string_view(pszFileName) == std::string_view("dialogIcon_055.png")) {
-			return CCSprite::create("GJL_secretLunar_001.png"_spr);
-		}
-		return CCSprite::create(pszFileName);
-	}
+class $modify(DialogLayer) {
+    void displayDialogObject(DialogObject* object) {
+        DialogLayer::displayDialogObject(object);
+
+        std::string sprite = "";
+        switch (object->m_characterFrame)
+        {
+            case 80: {
+                sprite = "GJL_lunarDialogue_001.png"_spr;
+                break;
+            }
+            case 81: {
+                sprite = "GJL_secretLunar_001.png"_spr;
+                break;
+            }
+            default:
+                // Exit if not supported
+                return;
+        }
+
+        m_characterSprite->removeMeAndCleanup();
+        m_characterSprite = CCSprite::create(sprite.c_str());
+
+        m_characterSprite->setPosition({ -143.f, 0.f });
+        m_mainLayer->addChild(m_characterSprite, 2);
+    }
 };
 
 class $modify(HookedEditorUI, EditorUI) {

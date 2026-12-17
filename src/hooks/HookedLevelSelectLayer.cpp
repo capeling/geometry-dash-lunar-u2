@@ -71,10 +71,10 @@ ccColor3B HookedLevelSelectLayer::colorForPage(int pageID) {
 CCArray* HookedLevelSelectLayer::getGoldCoinDialog() {
     CCArray* array = CCArray::create();
 
-    array->addObject(DialogObject::create("???", "Huh, <d040>you actually did it.<d020>.<d020>.", 55, 1, false, {255, 255, 255}));
-    array->addObject(DialogObject::create("???", "You got the <cy>gold</c> stuff.<d020>.<d020>.", 55, 1, false, {255, 255, 255}));
-    array->addObject(DialogObject::create("???", "I didn't think <cl>you</c> could do it.", 55, 1, false, {255, 255, 255}));
-    array->addObject(DialogObject::create("???", "The vault is open, <d040>remember though, <d040><cr>don't go looking at things you shouldn't be.</c><d020>.<d020>.", 55, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "Huh, <d040>you actually did it.<d020>.<d020>.", 81, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "You got the <cy>gold</c> stuff.<d020>.<d020>.", 81, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "I didn't think <cl>you</c> could do it.", 81, 1, false, {255, 255, 255}));
+    array->addObject(DialogObject::create("???", "The vault is open, <d040>remember though, <d040><cr>don't go looking at things you shouldn't be.</c><d020>.<d020>.", 81, 1, false, {255, 255, 255}));
     
     return array;
 }

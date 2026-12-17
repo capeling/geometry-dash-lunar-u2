@@ -11,14 +11,14 @@ class $modify(HookedMenuLayer, MenuLayer) {
     void onCreator(CCObject*);
 
     $override
-    void onMoreGames(CCObject*);
+    void onNews(CCObject*);
 
     // $override
     // void onPlay(CCObject*);
 
     #ifdef DEBUG_BUILD
     $override
-    virtual void keyDown(cocos2d::enumKeyCodes);
+    virtual void keyDown(cocos2d::enumKeyCodes, double timestamp);
     #endif
 
     cocos2d::CCArray* getDialogArray();

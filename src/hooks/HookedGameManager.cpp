@@ -3,7 +3,7 @@
 
 using namespace geode::prelude;
 
-gd::string HookedGameManager::sheetNameForIcon(int iconID, int iconType) {
+std::string HookedGameManager::sheetNameForIcon(int iconID, int iconType) {
     if(iconType == 5) {
         if(iconID == 2) {
         return "robot_02"_spr;

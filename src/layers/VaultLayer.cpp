@@ -120,7 +120,7 @@ void VaultLayer::onRuin(CCObject*) {
 void VaultLayer::playStep1() {
     auto level = GameLevelManager::get()->getMainLevel(6001, true);
     level->m_levelString = LocalLevelManager::get()->getMainLevelString(6001);
-    CCDirector::get()->replaceScene(CCTransitionFade::create(0.5f, PlayLayer::scene(level, false, false)));
+    CCDirector::get()->replaceScene(CCTransitionFade::create(0.5f, PlayLayer::scene(level, false)));
 }
 
 void VaultLayer::onSubmit(CCObject*) {
@@ -316,7 +316,9 @@ std::string VaultLayer::getThreadMessage(int index, int messageID) {
 }
 
 std::string VaultLayer::getBasicMessage() {
+    std::srand(time(NULL));
     int rand = std::rand() % 28 + 1;
+
     switch(rand) {
         case 1: return "It's you again...";
         case 2: return "Have you ever heard of personal space?";

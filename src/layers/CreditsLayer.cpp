@@ -4,7 +4,8 @@
 
 using namespace geode::prelude;
 
-bool CreditsLayer::setup() {
+bool CreditsLayer::init() {
+    if (!Popup::init(430.f, 270.f, "GJ_square01.png"))
     setID("credits-layer"_spr);
 
     auto director = CCDirector::sharedDirector();
@@ -62,7 +63,7 @@ void CreditsLayer::setupCreditsTab() {
     auto creditsLabel = CCLabelBMFont::create("Credits", "bigFont.fnt");
     creditsLabel->setPosition(ccp(winSize.width / 2, m_bgSprite->getContentHeight()));
 
-    auto capeUser = CreditNode::create("Capeling", "Mod Developer\nLevels", 70, 41, 12, 12, true, 18226543);
+    auto capeUser = CreditNode::create("capeling", "Mod Developer\nLevels", 70, 41, 12, 12, true, 18226543);
     auto genaUser = CreditNode::create("GenaMorphosis", "Textures\nLevels", 467, 6, 83, 72, true, 10026833);
     auto toastUser = CreditNode::create("RealToastGD", "Levels\nHypercharged Remix", 339, 12, 75, 3, true, 26666582);
 
@@ -243,7 +244,7 @@ void CreditsLayer::changeTab() {
 
 CreditsLayer* CreditsLayer::create() {
     auto ret = new CreditsLayer();
-    if(ret && ret->initAnchored(430.f, 270.f, "GJ_square01.png")) {
+    if(ret && ret->init()) {
         ret->autorelease();
         return ret;
     }
@@ -251,12 +252,12 @@ CreditsLayer* CreditsLayer::create() {
     return nullptr;
 }
 
-void CreditsLayer::keyDown(cocos2d::enumKeyCodes key) {
+void CreditsLayer::keyDown(cocos2d::enumKeyCodes key, double timestamp) {
     
     if(key == enumKeyCodes::KEY_Right) 
         onNext(nullptr);
     if(key == enumKeyCodes::KEY_Left)
         onPrev(nullptr);
     
-    Popup::keyDown(key);
+    Popup::keyDown(key, timestamp);
 }

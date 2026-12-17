@@ -16,7 +16,7 @@ void HookedGameStatsManager::checkCoinAchievement(GJGameLevel* level) {
     int coinPercent = (getCollectedCoinsForLevel(level) / 3.f) * 100.f;
     auto achievementID = fmt::format("geometry.ach.lunar.levelcoin{:02}", level->m_levelID.value());
 
-    if(level->m_levelType == GJLevelType::Local) {
+    if(level->m_levelType == GJLevelType::Main) {
         GM->reportAchievementWithID(achievementID.c_str(), coinPercent, false);
     }
     //static_cast<HookedGameManager*>(GameManager::sharedState())->checkForUltAch();

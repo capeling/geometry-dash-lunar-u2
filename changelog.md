@@ -1,4 +1,6 @@
 # Geometry Dash: Lunar Changelog
+## v2.1.0
+- Updated for 2.2091
 ## v2.0.6
 - Updated ThunderZone
 - Updated Ancient Ruins
