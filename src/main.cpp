@@ -4,7 +4,6 @@
 #include <Geode/modify/CCSprite.hpp>
 #include <Geode/modify/DialogLayer.hpp>
 #include <layers/VaultLayer.h>
-#include <utils/patch.hpp>
 
 using namespace geode::prelude;
 
