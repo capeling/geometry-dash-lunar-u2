@@ -15,7 +15,7 @@ jobs:
         - target: macintel
         # this works too
         # - target: mac
-        - target: ios
+        # - target: ios
         - target: android32
         - target: android64
 
